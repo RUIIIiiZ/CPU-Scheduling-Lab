@@ -1,18 +1,30 @@
-# CPU Scheduling Lab
+# CPU Scheduling Lab · 进程调度实验平台
 
-> 操作系统原理课内实践｜六人协作｜进程调度动态仿真与实验验证
+操作系统原理课内实践项目，面向六种 CPU 调度策略的动态计算、状态变化、执行轨迹与性能比较。
 
-本项目在课程要求的 FCFS、SJF、RR 基础上扩展至六种经典 CPU 调度策略。通过统一的离散时间仿真引擎，展示每个时刻的候选进程、计算公式、调度决策、进程状态转换、CPU 执行轨迹与性能指标，并通过人工推演、对照实验和反例验证分析不同策略的适用条件。
+项目采用 Vue 3 + TypeScript + Vite 纯前端架构，统一离散时间仿真引擎负责状态推进，六种策略负责调度决策。无需后端、数据库或真实内核开发。
 
-- 技术栈：Vue 3 + TypeScript + Vite + Vitest
-- 架构：纯前端，无需后端、数据库或大模型 API
-- 代码管理：GitHub
-- 计划部署：Cloudflare Pages
-- 实验性质：算法模拟，不涉及真实内核修改
+> **当前阶段：v0.1.0 协作开发初始化。** 公共引擎与 FCFS 参考策略已接入，其他五种算法及完整交互功能待各成员开发、测试和注册。初始化骨架不是最终交付版本。
 
-## 1. 当前版本
+## 目录
 
-**v0.1.0 — 六人协作初始化骨架，不是最终交付版本。**
+- [功能与开发进度](#功能与开发进度)
+- [技术栈与环境要求](#技术栈与环境要求)
+- [项目结构](#项目结构)
+- [本地快速开始](#本地快速开始)
+- [六人分工](#六人分工)
+- [配置与接口约定](#配置与接口约定)
+- [开发要求](#开发要求)
+- [Git 协作与提交](#Git 协作与提交)
+- [开发检查](#开发检查)
+- [实验与课程验收](#实验与课程验收)
+- [部署](#部署)
+- [常见问题](#常见问题)
+- [模块文档](#模块文档)
+
+## 功能与开发进度
+
+### 当前实现
 
 | 模块 | 当前情况 / 后续目标 |
 | --- | --- |
@@ -28,52 +40,7 @@
 
 未经实现和测试的策略不得以示例数据冒充算法运行结果。
 
-## 2. 本地开发
-
-### 2.1 环境准备
-
-建议统一使用 Node.js 22.x、npm、Git 和 VS Code。项目要求 Node.js >= 22。
-
-Windows 如未安装 Node.js，可从 [Node.js 官网](https://nodejs.org/) 获取安装包，安装后重新打开终端。
-
-```bash
-node -v
-npm -v
-git --version
-```
-
-### 2.2 获取代码并运行
-
-```bash
-git clone https://github.com/RUIIIiiZ/CPU-Scheduling-Lab.git
-cd CPU-Scheduling-Lab
-npm ci
-npm run dev
-```
-
-访问终端显示的网址，通常为 http://localhost:5173/。按 Ctrl+C 停止开发服务器。
-
-仓库已提交 package-lock.json，成员统一使用 npm ci 安装锁定依赖。确需增加依赖或更新锁文件时，先与组长沟通，不随意升级版本。
-
-### 2.3 测试与构建
-
-```bash
-npm test
-npm run build
-npm run preview
-```
-
-| 命令 | 用途 |
-| --- | --- |
-| npm run dev | 启动本地开发服务器 |
-| npm test | 执行 Vitest 自动化测试 |
-| npm run test:watch | 监听文件变化并重新测试 |
-| npm run build | TypeScript 类型检查及生产构建 |
-| npm run preview | 本地预览 dist 中的构建产物 |
-
-每次提交 PR 前必须通过 npm test 和 npm run build。
-
-## 3. 系统功能与交付目标
+### 最终功能
 
 正式平台应具备以下功能：
 
@@ -85,7 +52,7 @@ npm run preview
 6. **综合性能比较**：使用相同进程输入比较六种算法，输出逐进程指标、汇总指标、甘特图及对照图表；不将某一个指标最优等同于算法普遍最优。
 7. **实验管理**：提供预设案例、自定义输入、实验结果保存及导出，支持人工核对与复现。
 
-## 4. 六种调度策略
+### 调度策略
 
 | 算法 | 调度方式 | 每个时刻应展示的依据 | 平局及边界 |
 | --- | --- | --- | --- |
@@ -98,156 +65,21 @@ npm run preview
 
 具体规则以 [统一接口规范](docs/interface-spec.md) 为准。所有算法必须使用同一实验模型。
 
-## 5. 六人分工
+## 技术栈与环境要求
 
-| 成员 | 算法 | 公共职责 | 开发分支 |
-| --- | --- | --- | --- |
-| 1（组长） | FCFS | 仿真引擎、类型、注册表、全局页面整合、部署 | feat/fcfs-engine |
-| 2 | SJF | 参数配置、输入校验、公共指标统计 | feat/sjf-input-metrics |
-| 3 | SRTF | CPU 面板、状态转换、就绪队列、执行进度 | feat/srtf-state |
-| 4 | RR | 时间片展示、播放控制、动态甘特图 | feat/rr-playback |
-| 5 | HRRN | 实时计算、调度决策解释、状态事件日志 | feat/hrrn-decision |
-| 6 | Priority | 综合比较、案例管理、实验导出 | feat/priority-experiments |
-
-### 5.1 成员一：FCFS 与核心架构
-
-- 维护 FCFS 参考策略、公共仿真引擎、统一类型与注册机制。
-- 统一进程生命周期、离散时间推进、事件处理和快照生成。
-- 审查公共接口变更，负责全局布局、模块整合、CI 与部署。
-- 实验：长短任务混合负载下的 FCFS 护航效应。
-
-主要文件：`src/core/types.ts`、`src/core/engine.ts`、`src/algorithms/fcfs.ts`、`src/algorithms/registry.ts`、`src/App.vue`、`src/style.css`。
-
-### 5.2 成员二：SJF 与输入、指标
-
-- 实现非抢占 SJF，正确处理同时到达及同执行时长的平局。
-- 完善进程编辑、参数输入、输入校验、重置。
-- 实现统一逐进程指标和平均值、最大等待时间等汇总统计。
-- 实验：SJF 对平均等待时间和长作业等待时间的影响。
-
-主要文件：`src/algorithms/sjf.ts`、`src/core/validator.ts`、`src/core/metrics.ts`、`src/components/ProcessEditor.vue`。
-
-### 5.3 成员三：SRTF 与状态可视化
-
-- 实现剩余执行时间计算、抢占与平局处理。
-- 展示 CPU、就绪队列、未到达和已完成进程。
-- 展示进程状态转换、剩余执行时间、执行进度及动画。
-- 实验：短任务错时到达时的抢占，与非抢占 SJF 进行比较。
-
-主要文件：`src/algorithms/srtf.ts`、`src/components/CPUPanel.vue`、`src/components/ReadyQueue.vue`、`src/components/ProcessState.vue`。
-
-### 5.4 成员四：RR 与动态播放
-
-- 实现时间片轮转、时间片耗尽与新进程同刻到达等边界规则。
-- 完善时间片倒计时、动态甘特图、自动播放、暂停、继续、单步、回退、倍速、时间轴跳转及重置。
-- 所有回放组件使用统一播放索引，不独立推进仿真时间。
-- 实验：至少两个时间片下的响应、等待和周转时间对照。
-
-主要文件：`src/algorithms/rr.ts`、`src/components/GanttChart.vue`、`src/components/PlaybackControl.vue`、`src/composables/usePlayback.ts`。
-
-### 5.5 成员五：HRRN 与实时决策
-
-- 实现非抢占 HRRN，依据当前等待时间及服务时间计算响应比。
-- 完善适配六种算法的计算面板，展示具体代入数值、候选进程、比较结果和选择原因。
-- 展示调度事件和状态转换日志，区分继续运行与实际发生的新调度。
-- 实验：等待时间增长对响应比的影响及长任务的服务取舍。
-
-主要文件：`src/algorithms/hrrn.ts`、`src/components/DecisionPanel.vue`、`src/components/EventLog.vue`。
-
-### 5.6 成员六：Priority 与实验比较
-
-- 实现抢占式优先级调度，明确优先级数值方向与相同优先级规则。
-- 完善六算法相同输入下的比较表、甘特图对照和统计图表。
-- 管理预设案例与自定义实验，提供输入、参数、轨迹及结果的保存和导出。
-- 实验：高优先级进程响应与低优先级进程等待之间的取舍。
-
-主要文件：`src/algorithms/priority.ts`、`src/components/CompareChart.vue`、`src/components/ResultTable.vue`、`src/experiments/cases.ts`、`src/experiments/export.ts`。
-
-每位成员需新增自己负责算法的测试，完成个人假设、人工推演、程序验证、交叉核对和个人分析。公共文件由组长协调，不得擅自修改他人负责的模块。
-
-## 6. 系统架构与统一接口
-
-```mermaid
-flowchart TD
-    A[实验配置与输入校验] --> B[统一仿真引擎 simulate]
-    C[六种 Strategy 调度策略] <--> B
-    B --> D[SimulationResult / Snapshot / Tick]
-    D --> E[CPU / 状态 / 就绪队列]
-    D --> F[播放控制 / 甘特图]
-    D --> G[实时计算 / 决策 / 日志]
-    D --> H[指标统计 / 对比 / 导出]
-```
-
-**算法模块只负责决策，引擎是唯一的状态更新者；UI 只消费统一结果，不自行实现调度逻辑。**
-
-### 6.1 模型约束
-
-- 单 CPU；整数时间；每进程只有一段 CPU burst；不含 I/O 与切换开销。
-- 每个实验输入 3–6 个进程；编号唯一且非空；到达时间为非负整数；执行时长、时间片为正整数；优先级为整数。
-- 当前工程限制：最大到达时间 + 所有执行时长之和 <= 2000。
-- 进程状态为 NEW（未到达）、READY（就绪）、RUNNING（运行）、FINISHED（完成）；无阻塞态。
-
-### 6.2 主要接口
-
-真实类型定义见 [src/core/types.ts](src/core/types.ts)，详细规则见 [docs/interface-spec.md](docs/interface-spec.md)。
-
-```typescript
-interface Strategy {
-  id: AlgorithmId
-  decide(context: SchedulingContext): Decision
-}
-
-interface Decision {
-  selected: string | null
-  reason: string
-  calculations: DecisionMetric[]
-  resetSlice?: boolean
-}
-
-interface DecisionMetric {
-  processId: string
-  name: string
-  value: number
-  expression: string
-}
-```
-
-统一调用方式为 `simulate(input: SimulationInput, strategy: Strategy): SimulationResult`，结果包括 snapshots 和 trace。每个 Snapshot 记录当前 time、running、readyQueue、processes、decision、transitions、events、sliceUsed、remainingQuantum 和 finished。
-
-### 6.3 时间步与状态变化
-
-时刻 t 的固定处理顺序：
-
-1. 处理上一时间单位已完成的进程。
-2. 处理当前时刻的新到达进程，按输入顺序入队。
-3. 调用策略计算候选指标，选择运行进程。
-4. 处理调度选中、抢占、重新入队与首次运行时间。
-5. 保存调度后、执行前的状态快照；决策计算数据来自第 3 步。
-6. 若全部完成，保存终止快照并结束；否则记录 [t, t+1) 的 CPU 执行，累加就绪等待时间及更新运行进程的剩余时间。
-
-```mermaid
-stateDiagram-v2
-    NEW --> READY: 到达
-    READY --> RUNNING: 调度选中
-    RUNNING --> READY: 抢占或时间片耗尽
-    RUNNING --> FINISHED: 完成
-```
-
-终止快照没有对应的执行区间。CPU 空闲使用 null。回放只移动索引，不修改历史快照；修改输入或算法后应重新仿真。
-
-### 6.4 指标计算
-
-| 指标 | 公式 |
+| 范围 | 技术与要求 |
 | --- | --- |
-| 响应时间 | firstStart - arrival |
-| 周转时间 | completion - arrival |
-| 等待时间 | turnaround - burst |
-| 平均等待 / 响应 / 周转 | 对应逐进程指标的算术平均值 |
-| 最大等待时间 | 所有进程等待时间的最大值 |
+| 前端 | Vue 3.5、TypeScript 5.8、Vite 6 |
+| 类型检查 | vue-tsc |
+| 自动化测试 | Vitest 3 |
+| 运行环境 | Node.js 22.x（团队统一推荐）、npm |
+| 版本管理 | Git / GitHub |
+| 持续集成 | GitHub Actions（Node 22，测试与构建） |
+| 部署 | Cloudflare Pages（计划） |
 
-最终统计仅对完整仿真结果进行；累计 waiting 应与最终等待时间一致。
+依赖以 [package.json](package.json) 与 [package-lock.json](package-lock.json) 为准。不需要后端、数据库或 API 密钥。
 
-## 7. 项目目录
+## 项目结构
 
 ```text
 CPU-Scheduling-Lab/
@@ -274,9 +106,203 @@ CPU-Scheduling-Lab/
 └── README.md
 ```
 
-## 8. 强制开发要求
+## 本地快速开始
 
-### 8.1 算法开发
+### 环境准备
+
+建议统一使用 Node.js 22.x、npm、Git 和 VS Code。项目要求 Node.js >= 22。
+
+Windows 如未安装 Node.js，可从 [Node.js 官网](https://nodejs.org/) 获取安装包，安装后重新打开终端。
+
+```bash
+node -v
+npm -v
+git --version
+```
+
+### 获取代码并运行
+
+```bash
+git clone https://github.com/RUIIIiiZ/CPU-Scheduling-Lab.git
+cd CPU-Scheduling-Lab
+npm ci
+npm run dev
+```
+
+访问终端显示的网址，通常为 http://localhost:5173/。按 Ctrl+C 停止开发服务器。
+
+仓库已提交 package-lock.json，成员统一使用 npm ci 安装锁定依赖。确需增加依赖或更新锁文件时，先与组长沟通，不随意升级版本。
+
+### 测试与构建
+
+```bash
+npm test
+npm run build
+npm run preview
+```
+
+| 命令 | 用途 |
+| --- | --- |
+| npm run dev | 启动本地开发服务器 |
+| npm test | 执行 Vitest 自动化测试 |
+| npm run test:watch | 监听文件变化并重新测试 |
+| npm run build | TypeScript 类型检查及生产构建 |
+| npm run preview | 本地预览 dist 中的构建产物 |
+
+每次提交 PR 前必须通过 npm test 和 npm run build。
+
+## 六人分工
+
+| 成员 | 算法 | 公共职责 | 开发分支 |
+| --- | --- | --- | --- |
+| 1（组长） | FCFS | 仿真引擎、类型、注册表、全局页面整合、部署 | feat/fcfs-engine |
+| 2 | SJF | 参数配置、输入校验、公共指标统计 | feat/sjf-input-metrics |
+| 3 | SRTF | CPU 面板、状态转换、就绪队列、执行进度 | feat/srtf-state |
+| 4 | RR | 时间片展示、播放控制、动态甘特图 | feat/rr-playback |
+| 5 | HRRN | 实时计算、调度决策解释、状态事件日志 | feat/hrrn-decision |
+| 6 | Priority | 综合比较、案例管理、实验导出 | feat/priority-experiments |
+
+### 成员一：FCFS 与核心架构
+
+- 维护 FCFS 参考策略、公共仿真引擎、统一类型与注册机制。
+- 统一进程生命周期、离散时间推进、事件处理和快照生成。
+- 审查公共接口变更，负责全局布局、模块整合、CI 与部署。
+- 实验：长短任务混合负载下的 FCFS 护航效应。
+
+主要文件：`src/core/types.ts`、`src/core/engine.ts`、`src/algorithms/fcfs.ts`、`src/algorithms/registry.ts`、`src/App.vue`、`src/style.css`。
+
+### 成员二：SJF 与输入、指标
+
+- 实现非抢占 SJF，正确处理同时到达及同执行时长的平局。
+- 完善进程编辑、参数输入、输入校验、重置。
+- 实现统一逐进程指标和平均值、最大等待时间等汇总统计。
+- 实验：SJF 对平均等待时间和长作业等待时间的影响。
+
+主要文件：`src/algorithms/sjf.ts`、`src/core/validator.ts`、`src/core/metrics.ts`、`src/components/ProcessEditor.vue`。
+
+### 成员三：SRTF 与状态可视化
+
+- 实现剩余执行时间计算、抢占与平局处理。
+- 展示 CPU、就绪队列、未到达和已完成进程。
+- 展示进程状态转换、剩余执行时间、执行进度及动画。
+- 实验：短任务错时到达时的抢占，与非抢占 SJF 进行比较。
+
+主要文件：`src/algorithms/srtf.ts`、`src/components/CPUPanel.vue`、`src/components/ReadyQueue.vue`、`src/components/ProcessState.vue`。
+
+### 成员四：RR 与动态播放
+
+- 实现时间片轮转、时间片耗尽与新进程同刻到达等边界规则。
+- 完善时间片倒计时、动态甘特图、自动播放、暂停、继续、单步、回退、倍速、时间轴跳转及重置。
+- 所有回放组件使用统一播放索引，不独立推进仿真时间。
+- 实验：至少两个时间片下的响应、等待和周转时间对照。
+
+主要文件：`src/algorithms/rr.ts`、`src/components/GanttChart.vue`、`src/components/PlaybackControl.vue`、`src/composables/usePlayback.ts`。
+
+### 成员五：HRRN 与实时决策
+
+- 实现非抢占 HRRN，依据当前等待时间及服务时间计算响应比。
+- 完善适配六种算法的计算面板，展示具体代入数值、候选进程、比较结果和选择原因。
+- 展示调度事件和状态转换日志，区分继续运行与实际发生的新调度。
+- 实验：等待时间增长对响应比的影响及长任务的服务取舍。
+
+主要文件：`src/algorithms/hrrn.ts`、`src/components/DecisionPanel.vue`、`src/components/EventLog.vue`。
+
+### 成员六：Priority 与实验比较
+
+- 实现抢占式优先级调度，明确优先级数值方向与相同优先级规则。
+- 完善六算法相同输入下的比较表、甘特图对照和统计图表。
+- 管理预设案例与自定义实验，提供输入、参数、轨迹及结果的保存和导出。
+- 实验：高优先级进程响应与低优先级进程等待之间的取舍。
+
+主要文件：`src/algorithms/priority.ts`、`src/components/CompareChart.vue`、`src/components/ResultTable.vue`、`src/experiments/cases.ts`、`src/experiments/export.ts`。
+
+每位成员需新增自己负责算法的测试，完成个人假设、人工推演、程序验证、交叉核对和个人分析。公共文件由组长协调，不得擅自修改他人负责的模块。
+
+## 配置与接口约定
+
+```mermaid
+flowchart TD
+    A[实验配置与输入校验] --> B[统一仿真引擎 simulate]
+    C[六种 Strategy 调度策略] <--> B
+    B --> D[SimulationResult / Snapshot / Tick]
+    D --> E[CPU / 状态 / 就绪队列]
+    D --> F[播放控制 / 甘特图]
+    D --> G[实时计算 / 决策 / 日志]
+    D --> H[指标统计 / 对比 / 导出]
+```
+
+**算法模块只负责决策，引擎是唯一的状态更新者；UI 只消费统一结果，不自行实现调度逻辑。**
+
+### 模型约束
+
+- 单 CPU；整数时间；每进程只有一段 CPU burst；不含 I/O 与切换开销。
+- 每个实验输入 3–6 个进程；编号唯一且非空；到达时间为非负整数；执行时长、时间片为正整数；优先级为整数。
+- 当前工程限制：最大到达时间 + 所有执行时长之和 <= 2000。
+- 进程状态为 NEW（未到达）、READY（就绪）、RUNNING（运行）、FINISHED（完成）；无阻塞态。
+
+### 主要接口
+
+真实类型定义见 [src/core/types.ts](src/core/types.ts)，详细规则见 [docs/interface-spec.md](docs/interface-spec.md)。
+
+```typescript
+interface Strategy {
+  id: AlgorithmId
+  decide(context: SchedulingContext): Decision
+}
+
+interface Decision {
+  selected: string | null
+  reason: string
+  calculations: DecisionMetric[]
+  resetSlice?: boolean
+}
+
+interface DecisionMetric {
+  processId: string
+  name: string
+  value: number
+  expression: string
+}
+```
+
+统一调用方式为 `simulate(input: SimulationInput, strategy: Strategy): SimulationResult`，结果包括 snapshots 和 trace。每个 Snapshot 记录当前 time、running、readyQueue、processes、decision、transitions、events、sliceUsed、remainingQuantum 和 finished。
+
+### 时间步与状态变化
+
+时刻 t 的固定处理顺序：
+
+1. 处理上一时间单位已完成的进程。
+2. 处理当前时刻的新到达进程，按输入顺序入队。
+3. 调用策略计算候选指标，选择运行进程。
+4. 处理调度选中、抢占、重新入队与首次运行时间。
+5. 保存调度后、执行前的状态快照；决策计算数据来自第 3 步。
+6. 若全部完成，保存终止快照并结束；否则记录 [t, t+1) 的 CPU 执行，累加就绪等待时间及更新运行进程的剩余时间。
+
+```mermaid
+stateDiagram-v2
+    NEW --> READY: 到达
+    READY --> RUNNING: 调度选中
+    RUNNING --> READY: 抢占或时间片耗尽
+    RUNNING --> FINISHED: 完成
+```
+
+终止快照没有对应的执行区间。CPU 空闲使用 null。回放只移动索引，不修改历史快照；修改输入或算法后应重新仿真。
+
+### 指标计算
+
+| 指标 | 公式 |
+| --- | --- |
+| 响应时间 | firstStart - arrival |
+| 周转时间 | completion - arrival |
+| 等待时间 | turnaround - burst |
+| 平均等待 / 响应 / 周转 | 对应逐进程指标的算术平均值 |
+| 最大等待时间 | 所有进程等待时间的最大值 |
+
+最终统计仅对完整仿真结果进行；累计 waiting 应与最终等待时间一致。
+
+## 开发要求
+
+### 算法开发
 
 - 实现对应的 Strategy.decide，不得另写独立仿真引擎。
 - decide 无副作用，不修改传入 context、队列或进程状态；RR 不自行出队或重新入队。
@@ -287,7 +313,7 @@ CPU-Scheduling-Lab/
 - 必须处理空闲、同时到达、平局、完成与到达同刻等场景。
 - 完成独立测试后由组长协调在 registry.ts 注册；不得直接修改公共接口或注册虚假实现。
 
-### 8.2 前端开发
+### 前端开发
 
 - 公共组件通过 props 接收 Snapshot 或 SimulationResult；不得直接修改 props、历史快照或原始结果。
 - CPU、状态、就绪队列、计算面板、日志与甘特图应使用同一时刻的数据。
@@ -297,7 +323,7 @@ CPU-Scheduling-Lab/
 - 无效输入提供清晰错误信息；未实现算法禁用或明确标记，不产生伪造结果。
 - 不为本课程模拟引入不必要的后端、数据库或大型依赖。
 
-### 8.3 代码质量
+### 代码质量
 
 - 使用 TypeScript 明确类型，避免通过 any 或关闭类型检查规避错误。
 - 函数、变量和文件命名清晰；复杂调度规则及边界情况应有必要注释。
@@ -306,9 +332,9 @@ CPU-Scheduling-Lab/
 - 不提交 node_modules、dist、密钥、账号口令及个人敏感信息。
 - 公共接口、时间步语义、平局规则及依赖变更，先沟通，再由组长统一维护。
 
-## 9. Git 协作与提交
+## Git 协作与提交
 
-### 9.1 在个人分支开发
+### 在个人分支开发
 
 以成员四为例（替换为本人对应分支）：
 
@@ -331,7 +357,7 @@ git merge origin/main
 
 遇到公共文件冲突时先沟通，不擅自覆盖其他成员成果。
 
-### 9.2 提交与 Pull Request
+### 提交与 Pull Request
 
 ```bash
 npm test
@@ -356,7 +382,7 @@ git push origin feat/rr-playback
 
 PR 说明至少包含：本次实现内容、变更文件、算法及边界规则、测试结果、手算核对证据、已知限制。GitHub Actions 的检查通过后方可合并。
 
-## 10. 测试与验收
+## 开发检查
 
 每位成员新增 `tests/<algorithm>.test.ts`，至少包含正常案例、边界案例和人工推演结果断言。
 
@@ -374,9 +400,9 @@ PR 说明至少包含：本次实现内容、变更文件、算法及边界规�
 - [ ] UI 回退、重置及重新运行不污染旧结果。
 - [ ] 本地测试、生产构建及 GitHub Actions 通过。
 
-## 11. 实验设计与课程材料
+## 实验与课程验收
 
-### 11.1 必做实验
+### 必做实验
 
 | 编号 | 实验 | 目的 |
 | --- | --- | --- |
@@ -391,7 +417,7 @@ E01–E04 属于课程基础要求；E05–E06 为六算法扩展验证。每个
 
 全组至少完整手算一个案例并逐项核对甘特图和指标，再构造或修改一个反例检验平均指标与个体服务的关系。每位成员也应完成本人的独立人工推演及程序验证。
 
-### 11.2 实验记录
+### 实验记录
 
 实验记录放在 [docs/experiments/](docs/experiments/README.md)，建议以案例编号组织，至少包含：责任成员、初始假设、完整输入和规则、人工推演、程序原始输出与轨迹、差异分析、结论与适用边界。
 
@@ -399,7 +425,7 @@ E01–E04 属于课程基础要求；E05–E06 为六算法扩展验证。每个
 
 个人分析建议半页至一页，说明初始假设、亲自完成的验证、认识变化和贡献位置。个人敏感信息与完整课程材料通过课程入口提交，不公开上传。
 
-### 11.3 最终提交
+### 最终提交
 
 - 可访问的线上演示网址、GitHub 仓库地址及完整 commit SHA。
 - 与提交版本一致的源码压缩包、依赖说明、本地启动和部署方法。
@@ -407,7 +433,7 @@ E01–E04 属于课程基础要求；E05–E06 为六算法扩展验证。每个
 - 3–5 段大模型关键交互记录及六份个人分析。
 - 现场演示（建议 5–8 分钟）与答辩 PPT。
 
-## 12. 部署
+## 部署
 
 Cloudflare Pages 连接本仓库，建议配置：
 
@@ -422,7 +448,21 @@ Cloudflare Pages 连接本仓库，建议配置：
 
 不需要后端、数据库或 API 密钥。部署后需实际访问网页、检查核心交互与版本一致性。当前 README 不预先声明线上部署成功。
 
-## 13. 开发文档
+## 常见问题
+
+**PowerShell 提示 node 或 npm 无法识别？** 安装 Node.js 22 后重新打开终端，检查 node -v 与 npm -v。若仅 npm.ps1 被执行策略阻止，可使用 npm.cmd ci、npm.cmd run dev。
+
+**npm ci 失败？** 确认当前目录包含 package.json 与 package-lock.json，Node 版本正确，且两文件来自同一提交。不要通过随意删除锁文件解决团队依赖问题。
+
+**5173 端口占用？** 使用 Vite 实际输出的网址，或执行 npm run dev -- --port 5174。
+
+**其他算法无法选择？** 初始化版本仅注册 FCFS，其他策略须完成实现与测试后由组长协调注册。
+
+**回放时状态和决策不一致？** 检查各组件是否使用同一个快照索引，并区分调度前计算与调度后状态。
+
+**PR 构建失败？** 先查看 Actions 日志，在本地执行 npm test 与 npm run build，修复后推送原分支。
+
+## 模块文档
 
 开发前请阅读：
 
@@ -437,3 +477,4 @@ Cloudflare Pages 连接本仓库，建议配置：
 如 README 与实际接口或正式规范存在差异，应先向组长报告并统一修正，不自行猜测或修改公共契约。
 
 **团队共同目标：算法正确、动态过程可解释、进程状态一致、实验可复现、每人贡献可核查。**
+
