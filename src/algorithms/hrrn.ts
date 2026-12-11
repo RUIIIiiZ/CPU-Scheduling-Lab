@@ -29,17 +29,17 @@ function expressionOf(p: ProcessState): string {
 }
 
 /**
- * 响应比交叉相乘比较：a 的 H 是否严格大于 b 的 H。
+ * 响应比交叉相乘比较：返回 a 与 b 的响应比之差（乘过分母，整数）。
  * 用 (waitA + burstA) * burstB 与 (waitB + burstB) * burstA 比较，全部为整数运算，
  * 避免 1/3 这类除法的浮点误差把本该并列的候选判成不等。
  */
-function greaterRatio(a: ProcessState, b: ProcessState): number {
+function ratioDiff(a: ProcessState, b: ProcessState): number {
   return (a.waiting + a.burst) * b.burst - (b.waiting + b.burst) * a.burst
 }
 
 /** 平局判定同样用交叉相乘，保证与比较口径一致。 */
 function sameRatio(a: ProcessState, b: ProcessState): boolean {
-  return greaterRatio(a, b) === 0
+  return ratioDiff(a, b) === 0
 }
 
 interface Selection {
@@ -55,7 +55,7 @@ function selectBest(candidates: ProcessState[], order: Map<string, number>): Sel
       best = candidate
       continue
     }
-    const diff = greaterRatio(candidate, best)
+    const diff = ratioDiff(candidate, best)
     if (diff > 0) {
       best = candidate
     } else if (diff === 0) {
@@ -71,21 +71,17 @@ function selectBest(candidates: ProcessState[], order: Map<string, number>): Sel
   return { best: chosen, tied: candidates.filter(p => p.id !== chosen.id && sameRatio(p, chosen)) }
 }
 
-/** 非抢占期间的解释文本：说明为什么明明有更高响应比也不切换。 */
+/**
+ * 非抢占期间的解释文本。
+ * 运行中的进程不参与本次选择，因此这里不把它算出的 H 拿去和就绪候选比较，
+ * 只说明「就绪队列里最高的是谁，但当前进程仍在运行，所以不切换」。
+ */
 function holdReason(running: ProcessState, selection: Selection | null): string {
   const head = `非抢占：${running.id} 仍在运行（剩余 ${running.remaining}），本时刻不发生切换`
   if (selection === null) return `${head}；就绪队列为空，没有其他候选进程`
   const peak = selection.best
-  const runningRatio = formatRatio(ratioOf(running))
   const peakRatio = formatRatio(ratioOf(peak))
-  const diff = greaterRatio(peak, running)
-  if (diff > 0) {
-    return `${head}；就绪队列中响应比最高的是 ${peak.id}（H = ${peakRatio}），高于 ${running.id} 的当前响应比 ${runningRatio}，但 HRRN 为非抢占策略，执行期间不因响应比变化抢占`
-  }
-  if (diff === 0) {
-    return `${head}；就绪队列最高的 ${peak.id} 响应比 ${peakRatio} 与 ${running.id} 相同，没有抢占依据`
-  }
-  return `${head}；就绪队列最高的 ${peak.id} 响应比为 ${peakRatio}，尚未超过 ${running.id} 的 ${runningRatio}`
+  return `${head}；就绪队列中响应比最高的是 ${peak.id}（H = ${peakRatio}，即 (${peak.waiting} + ${peak.burst}) / ${peak.burst}），该值只用于下一次选择，执行期间不因响应比变化抢占`
 }
 
 /** 选中新进程时的解释文本，含候选数量、代入数值与平局说明。 */
