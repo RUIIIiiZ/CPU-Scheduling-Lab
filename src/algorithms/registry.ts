@@ -1,6 +1,7 @@
 import type { AlgorithmId, Strategy } from '../core/types'
 import { fcfs } from './fcfs'
 import { hrrn } from './hrrn'
+import { priority } from './priority'
 import { srtf } from './srtf'
 
 export const algorithmIds: AlgorithmId[] = [
@@ -11,5 +12,6 @@ export const algorithmIds: AlgorithmId[] = [
 export const strategies: Partial<Record<AlgorithmId, Strategy>> = {
   FCFS: fcfs,
   HRRN: hrrn,
-  SRTF: srtf
+  SRTF: srtf,
+  Priority: priority
 }
