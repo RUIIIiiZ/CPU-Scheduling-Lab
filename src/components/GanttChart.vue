@@ -102,9 +102,7 @@ const segments = computed<Segment[]>(() => {
 const timelineEl = ref<HTMLElement | null>(null)
 /** 播放 / 跳转时把当前时间步滚动到可视区域，不改变任何数据。 */
 watch([index, () => cells.value.length], async () => {
-  await nextTick()
-  const active = timelineEl.value?.querySelector<HTMLElement>('.tick.current')
-  active?.scrollIntoView?.({ block: 'nearest', inline: 'center' })
+
 })
 </script>
 
