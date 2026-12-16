@@ -1,0 +1,2682 @@
+{
+  "experiment": "E02-SJF",
+  "runs": {
+    "defaultSjf": {
+      "algorithm": "SJF",
+      "input": {
+        "quantum": 2,
+        "processes": [
+          {
+            "id": "P1",
+            "arrival": 0,
+            "burst": 6,
+            "priority": 2
+          },
+          {
+            "id": "P2",
+            "arrival": 1,
+            "burst": 3,
+            "priority": 1
+          },
+          {
+            "id": "P3",
+            "arrival": 2,
+            "burst": 1,
+            "priority": 0
+          }
+        ]
+      },
+      "snapshots": [
+        {
+          "time": 0,
+          "running": "P1",
+          "readyQueue": [],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 6,
+              "executed": 0,
+              "waiting": 0,
+              "status": "RUNNING",
+              "firstStart": 0,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 1,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 3,
+              "executed": 0,
+              "waiting": 0,
+              "status": "NEW",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 2,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 0,
+              "status": "NEW",
+              "firstStart": null,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "选择 P1，就绪进程中的最短执行时长为 6",
+            "calculations": [
+              {
+                "processId": "P1",
+                "name": "执行时长",
+                "value": 6,
+                "expression": "P1 的原始执行时长 burst = 6"
+              }
+            ]
+          },
+          "transitions": [
+            {
+              "processId": "P1",
+              "from": "NEW",
+              "to": "READY",
+              "reason": "到达"
+            },
+            {
+              "processId": "P1",
+              "from": "READY",
+              "to": "RUNNING",
+              "reason": "调度选中"
+            }
+          ],
+          "events": [
+            "P1: NEW → READY (到达)",
+            "P1: READY → RUNNING (调度选中)"
+          ],
+          "sliceUsed": 0,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 1,
+          "running": "P1",
+          "readyQueue": [
+            "P2"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 5,
+              "executed": 1,
+              "waiting": 0,
+              "status": "RUNNING",
+              "firstStart": 0,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 1,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 3,
+              "executed": 0,
+              "waiting": 0,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 2,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 0,
+              "status": "NEW",
+              "firstStart": null,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "P1 尚未完成，SJF 采用非抢占调度，继续运行",
+            "calculations": [
+              {
+                "processId": "P2",
+                "name": "执行时长",
+                "value": 3,
+                "expression": "P2 的原始执行时长 burst = 3"
+              }
+            ]
+          },
+          "transitions": [
+            {
+              "processId": "P2",
+              "from": "NEW",
+              "to": "READY",
+              "reason": "到达"
+            }
+          ],
+          "events": [
+            "P2: NEW → READY (到达)"
+          ],
+          "sliceUsed": 1,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 2,
+          "running": "P1",
+          "readyQueue": [
+            "P2",
+            "P3"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 4,
+              "executed": 2,
+              "waiting": 0,
+              "status": "RUNNING",
+              "firstStart": 0,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 1,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 3,
+              "executed": 0,
+              "waiting": 1,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 2,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 0,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "P1 尚未完成，SJF 采用非抢占调度，继续运行",
+            "calculations": [
+              {
+                "processId": "P2",
+                "name": "执行时长",
+                "value": 3,
+                "expression": "P2 的原始执行时长 burst = 3"
+              },
+              {
+                "processId": "P3",
+                "name": "执行时长",
+                "value": 1,
+                "expression": "P3 的原始执行时长 burst = 1"
+              }
+            ]
+          },
+          "transitions": [
+            {
+              "processId": "P3",
+              "from": "NEW",
+              "to": "READY",
+              "reason": "到达"
+            }
+          ],
+          "events": [
+            "P3: NEW → READY (到达)"
+          ],
+          "sliceUsed": 2,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 3,
+          "running": "P1",
+          "readyQueue": [
+            "P2",
+            "P3"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 3,
+              "executed": 3,
+              "waiting": 0,
+              "status": "RUNNING",
+              "firstStart": 0,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 1,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 3,
+              "executed": 0,
+              "waiting": 2,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 2,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 1,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "P1 尚未完成，SJF 采用非抢占调度，继续运行",
+            "calculations": [
+              {
+                "processId": "P2",
+                "name": "执行时长",
+                "value": 3,
+                "expression": "P2 的原始执行时长 burst = 3"
+              },
+              {
+                "processId": "P3",
+                "name": "执行时长",
+                "value": 1,
+                "expression": "P3 的原始执行时长 burst = 1"
+              }
+            ]
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 3,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 4,
+          "running": "P1",
+          "readyQueue": [
+            "P2",
+            "P3"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 2,
+              "executed": 4,
+              "waiting": 0,
+              "status": "RUNNING",
+              "firstStart": 0,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 1,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 3,
+              "executed": 0,
+              "waiting": 3,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 2,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 2,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "P1 尚未完成，SJF 采用非抢占调度，继续运行",
+            "calculations": [
+              {
+                "processId": "P2",
+                "name": "执行时长",
+                "value": 3,
+                "expression": "P2 的原始执行时长 burst = 3"
+              },
+              {
+                "processId": "P3",
+                "name": "执行时长",
+                "value": 1,
+                "expression": "P3 的原始执行时长 burst = 1"
+              }
+            ]
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 4,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 5,
+          "running": "P1",
+          "readyQueue": [
+            "P2",
+            "P3"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 1,
+              "executed": 5,
+              "waiting": 0,
+              "status": "RUNNING",
+              "firstStart": 0,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 1,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 3,
+              "executed": 0,
+              "waiting": 4,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 2,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 3,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "P1 尚未完成，SJF 采用非抢占调度，继续运行",
+            "calculations": [
+              {
+                "processId": "P2",
+                "name": "执行时长",
+                "value": 3,
+                "expression": "P2 的原始执行时长 burst = 3"
+              },
+              {
+                "processId": "P3",
+                "name": "执行时长",
+                "value": 1,
+                "expression": "P3 的原始执行时长 burst = 1"
+              }
+            ]
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 5,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 6,
+          "running": "P3",
+          "readyQueue": [
+            "P2"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 0,
+              "executed": 6,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 6
+            },
+            {
+              "id": "P2",
+              "arrival": 1,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 3,
+              "executed": 0,
+              "waiting": 5,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 2,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 4,
+              "status": "RUNNING",
+              "firstStart": 6,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P3",
+            "reason": "选择 P3，就绪进程中的最短执行时长为 1",
+            "calculations": [
+              {
+                "processId": "P2",
+                "name": "执行时长",
+                "value": 3,
+                "expression": "P2 的原始执行时长 burst = 3"
+              },
+              {
+                "processId": "P3",
+                "name": "执行时长",
+                "value": 1,
+                "expression": "P3 的原始执行时长 burst = 1"
+              }
+            ]
+          },
+          "transitions": [
+            {
+              "processId": "P1",
+              "from": "RUNNING",
+              "to": "FINISHED",
+              "reason": "执行完成"
+            },
+            {
+              "processId": "P3",
+              "from": "READY",
+              "to": "RUNNING",
+              "reason": "调度选中"
+            }
+          ],
+          "events": [
+            "P1: RUNNING → FINISHED (执行完成)",
+            "P3: READY → RUNNING (调度选中)"
+          ],
+          "sliceUsed": 0,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 7,
+          "running": "P2",
+          "readyQueue": [],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 0,
+              "executed": 6,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 6
+            },
+            {
+              "id": "P2",
+              "arrival": 1,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 3,
+              "executed": 0,
+              "waiting": 6,
+              "status": "RUNNING",
+              "firstStart": 7,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 2,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 0,
+              "executed": 1,
+              "waiting": 4,
+              "status": "FINISHED",
+              "firstStart": 6,
+              "completion": 7
+            }
+          ],
+          "decision": {
+            "selected": "P2",
+            "reason": "选择 P2，就绪进程中的最短执行时长为 3",
+            "calculations": [
+              {
+                "processId": "P2",
+                "name": "执行时长",
+                "value": 3,
+                "expression": "P2 的原始执行时长 burst = 3"
+              }
+            ]
+          },
+          "transitions": [
+            {
+              "processId": "P3",
+              "from": "RUNNING",
+              "to": "FINISHED",
+              "reason": "执行完成"
+            },
+            {
+              "processId": "P2",
+              "from": "READY",
+              "to": "RUNNING",
+              "reason": "调度选中"
+            }
+          ],
+          "events": [
+            "P3: RUNNING → FINISHED (执行完成)",
+            "P2: READY → RUNNING (调度选中)"
+          ],
+          "sliceUsed": 0,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 8,
+          "running": "P2",
+          "readyQueue": [],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 0,
+              "executed": 6,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 6
+            },
+            {
+              "id": "P2",
+              "arrival": 1,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 2,
+              "executed": 1,
+              "waiting": 6,
+              "status": "RUNNING",
+              "firstStart": 7,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 2,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 0,
+              "executed": 1,
+              "waiting": 4,
+              "status": "FINISHED",
+              "firstStart": 6,
+              "completion": 7
+            }
+          ],
+          "decision": {
+            "selected": "P2",
+            "reason": "P2 尚未完成，SJF 采用非抢占调度，继续运行",
+            "calculations": []
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 1,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 9,
+          "running": "P2",
+          "readyQueue": [],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 0,
+              "executed": 6,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 6
+            },
+            {
+              "id": "P2",
+              "arrival": 1,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 1,
+              "executed": 2,
+              "waiting": 6,
+              "status": "RUNNING",
+              "firstStart": 7,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 2,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 0,
+              "executed": 1,
+              "waiting": 4,
+              "status": "FINISHED",
+              "firstStart": 6,
+              "completion": 7
+            }
+          ],
+          "decision": {
+            "selected": "P2",
+            "reason": "P2 尚未完成，SJF 采用非抢占调度，继续运行",
+            "calculations": []
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 2,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 10,
+          "running": null,
+          "readyQueue": [],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 0,
+              "executed": 6,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 6
+            },
+            {
+              "id": "P2",
+              "arrival": 1,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 0,
+              "executed": 3,
+              "waiting": 6,
+              "status": "FINISHED",
+              "firstStart": 7,
+              "completion": 10
+            },
+            {
+              "id": "P3",
+              "arrival": 2,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 0,
+              "executed": 1,
+              "waiting": 4,
+              "status": "FINISHED",
+              "firstStart": 6,
+              "completion": 7
+            }
+          ],
+          "decision": {
+            "selected": null,
+            "reason": "全部进程已完成",
+            "calculations": []
+          },
+          "transitions": [
+            {
+              "processId": "P2",
+              "from": "RUNNING",
+              "to": "FINISHED",
+              "reason": "执行完成"
+            }
+          ],
+          "events": [
+            "P2: RUNNING → FINISHED (执行完成)"
+          ],
+          "sliceUsed": 0,
+          "remainingQuantum": null,
+          "finished": true
+        }
+      ],
+      "trace": [
+        {
+          "start": 0,
+          "end": 1,
+          "processId": "P1"
+        },
+        {
+          "start": 1,
+          "end": 2,
+          "processId": "P1"
+        },
+        {
+          "start": 2,
+          "end": 3,
+          "processId": "P1"
+        },
+        {
+          "start": 3,
+          "end": 4,
+          "processId": "P1"
+        },
+        {
+          "start": 4,
+          "end": 5,
+          "processId": "P1"
+        },
+        {
+          "start": 5,
+          "end": 6,
+          "processId": "P1"
+        },
+        {
+          "start": 6,
+          "end": 7,
+          "processId": "P3"
+        },
+        {
+          "start": 7,
+          "end": 8,
+          "processId": "P2"
+        },
+        {
+          "start": 8,
+          "end": 9,
+          "processId": "P2"
+        },
+        {
+          "start": 9,
+          "end": 10,
+          "processId": "P2"
+        }
+      ],
+      "processMetrics": [
+        {
+          "id": "P1",
+          "firstStart": 0,
+          "completion": 6,
+          "response": 0,
+          "turnaround": 6,
+          "waiting": 0
+        },
+        {
+          "id": "P2",
+          "firstStart": 7,
+          "completion": 10,
+          "response": 6,
+          "turnaround": 9,
+          "waiting": 6
+        },
+        {
+          "id": "P3",
+          "firstStart": 6,
+          "completion": 7,
+          "response": 4,
+          "turnaround": 5,
+          "waiting": 4
+        }
+      ],
+      "summary": {
+        "avgResponse": 3.3333333333333335,
+        "avgTurnaround": 6.666666666666667,
+        "avgWaiting": 3.3333333333333335,
+        "maxWaiting": 6,
+        "totalTime": 10,
+        "busyTime": 10,
+        "cpuUtilization": 1
+      },
+      "segments": [
+        {
+          "processId": "P1",
+          "start": 0,
+          "end": 6,
+          "duration": 6
+        },
+        {
+          "processId": "P3",
+          "start": 6,
+          "end": 7,
+          "duration": 1
+        },
+        {
+          "processId": "P2",
+          "start": 7,
+          "end": 10,
+          "duration": 3
+        }
+      ]
+    },
+    "simultaneousFcfs": {
+      "algorithm": "FCFS",
+      "input": {
+        "quantum": 2,
+        "processes": [
+          {
+            "id": "P1",
+            "arrival": 0,
+            "burst": 6,
+            "priority": 2
+          },
+          {
+            "id": "P2",
+            "arrival": 0,
+            "burst": 3,
+            "priority": 1
+          },
+          {
+            "id": "P3",
+            "arrival": 0,
+            "burst": 1,
+            "priority": 0
+          }
+        ]
+      },
+      "snapshots": [
+        {
+          "time": 0,
+          "running": "P1",
+          "readyQueue": [
+            "P2",
+            "P3"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 6,
+              "executed": 0,
+              "waiting": 0,
+              "status": "RUNNING",
+              "firstStart": 0,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 3,
+              "executed": 0,
+              "waiting": 0,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 0,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "选择最早入队的进程",
+            "calculations": [
+              {
+                "processId": "P1",
+                "name": "队列位置",
+                "value": 1,
+                "expression": "入队顺序 1"
+              },
+              {
+                "processId": "P2",
+                "name": "队列位置",
+                "value": 2,
+                "expression": "入队顺序 2"
+              },
+              {
+                "processId": "P3",
+                "name": "队列位置",
+                "value": 3,
+                "expression": "入队顺序 3"
+              }
+            ]
+          },
+          "transitions": [
+            {
+              "processId": "P1",
+              "from": "NEW",
+              "to": "READY",
+              "reason": "到达"
+            },
+            {
+              "processId": "P2",
+              "from": "NEW",
+              "to": "READY",
+              "reason": "到达"
+            },
+            {
+              "processId": "P3",
+              "from": "NEW",
+              "to": "READY",
+              "reason": "到达"
+            },
+            {
+              "processId": "P1",
+              "from": "READY",
+              "to": "RUNNING",
+              "reason": "调度选中"
+            }
+          ],
+          "events": [
+            "P1: NEW → READY (到达)",
+            "P2: NEW → READY (到达)",
+            "P3: NEW → READY (到达)",
+            "P1: READY → RUNNING (调度选中)"
+          ],
+          "sliceUsed": 0,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 1,
+          "running": "P1",
+          "readyQueue": [
+            "P2",
+            "P3"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 5,
+              "executed": 1,
+              "waiting": 0,
+              "status": "RUNNING",
+              "firstStart": 0,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 3,
+              "executed": 0,
+              "waiting": 1,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 1,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "非抢占：当前进程继续执行",
+            "calculations": [
+              {
+                "processId": "P2",
+                "name": "队列位置",
+                "value": 1,
+                "expression": "入队顺序 1"
+              },
+              {
+                "processId": "P3",
+                "name": "队列位置",
+                "value": 2,
+                "expression": "入队顺序 2"
+              }
+            ]
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 1,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 2,
+          "running": "P1",
+          "readyQueue": [
+            "P2",
+            "P3"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 4,
+              "executed": 2,
+              "waiting": 0,
+              "status": "RUNNING",
+              "firstStart": 0,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 3,
+              "executed": 0,
+              "waiting": 2,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 2,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "非抢占：当前进程继续执行",
+            "calculations": [
+              {
+                "processId": "P2",
+                "name": "队列位置",
+                "value": 1,
+                "expression": "入队顺序 1"
+              },
+              {
+                "processId": "P3",
+                "name": "队列位置",
+                "value": 2,
+                "expression": "入队顺序 2"
+              }
+            ]
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 2,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 3,
+          "running": "P1",
+          "readyQueue": [
+            "P2",
+            "P3"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 3,
+              "executed": 3,
+              "waiting": 0,
+              "status": "RUNNING",
+              "firstStart": 0,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 3,
+              "executed": 0,
+              "waiting": 3,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 3,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "非抢占：当前进程继续执行",
+            "calculations": [
+              {
+                "processId": "P2",
+                "name": "队列位置",
+                "value": 1,
+                "expression": "入队顺序 1"
+              },
+              {
+                "processId": "P3",
+                "name": "队列位置",
+                "value": 2,
+                "expression": "入队顺序 2"
+              }
+            ]
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 3,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 4,
+          "running": "P1",
+          "readyQueue": [
+            "P2",
+            "P3"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 2,
+              "executed": 4,
+              "waiting": 0,
+              "status": "RUNNING",
+              "firstStart": 0,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 3,
+              "executed": 0,
+              "waiting": 4,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 4,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "非抢占：当前进程继续执行",
+            "calculations": [
+              {
+                "processId": "P2",
+                "name": "队列位置",
+                "value": 1,
+                "expression": "入队顺序 1"
+              },
+              {
+                "processId": "P3",
+                "name": "队列位置",
+                "value": 2,
+                "expression": "入队顺序 2"
+              }
+            ]
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 4,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 5,
+          "running": "P1",
+          "readyQueue": [
+            "P2",
+            "P3"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 1,
+              "executed": 5,
+              "waiting": 0,
+              "status": "RUNNING",
+              "firstStart": 0,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 3,
+              "executed": 0,
+              "waiting": 5,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 5,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "非抢占：当前进程继续执行",
+            "calculations": [
+              {
+                "processId": "P2",
+                "name": "队列位置",
+                "value": 1,
+                "expression": "入队顺序 1"
+              },
+              {
+                "processId": "P3",
+                "name": "队列位置",
+                "value": 2,
+                "expression": "入队顺序 2"
+              }
+            ]
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 5,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 6,
+          "running": "P2",
+          "readyQueue": [
+            "P3"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 0,
+              "executed": 6,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 6
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 3,
+              "executed": 0,
+              "waiting": 6,
+              "status": "RUNNING",
+              "firstStart": 6,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 6,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P2",
+            "reason": "选择最早入队的进程",
+            "calculations": [
+              {
+                "processId": "P2",
+                "name": "队列位置",
+                "value": 1,
+                "expression": "入队顺序 1"
+              },
+              {
+                "processId": "P3",
+                "name": "队列位置",
+                "value": 2,
+                "expression": "入队顺序 2"
+              }
+            ]
+          },
+          "transitions": [
+            {
+              "processId": "P1",
+              "from": "RUNNING",
+              "to": "FINISHED",
+              "reason": "执行完成"
+            },
+            {
+              "processId": "P2",
+              "from": "READY",
+              "to": "RUNNING",
+              "reason": "调度选中"
+            }
+          ],
+          "events": [
+            "P1: RUNNING → FINISHED (执行完成)",
+            "P2: READY → RUNNING (调度选中)"
+          ],
+          "sliceUsed": 0,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 7,
+          "running": "P2",
+          "readyQueue": [
+            "P3"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 0,
+              "executed": 6,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 6
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 2,
+              "executed": 1,
+              "waiting": 6,
+              "status": "RUNNING",
+              "firstStart": 6,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 7,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P2",
+            "reason": "非抢占：当前进程继续执行",
+            "calculations": [
+              {
+                "processId": "P3",
+                "name": "队列位置",
+                "value": 1,
+                "expression": "入队顺序 1"
+              }
+            ]
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 1,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 8,
+          "running": "P2",
+          "readyQueue": [
+            "P3"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 0,
+              "executed": 6,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 6
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 1,
+              "executed": 2,
+              "waiting": 6,
+              "status": "RUNNING",
+              "firstStart": 6,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 8,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P2",
+            "reason": "非抢占：当前进程继续执行",
+            "calculations": [
+              {
+                "processId": "P3",
+                "name": "队列位置",
+                "value": 1,
+                "expression": "入队顺序 1"
+              }
+            ]
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 2,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 9,
+          "running": "P3",
+          "readyQueue": [],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 0,
+              "executed": 6,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 6
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 0,
+              "executed": 3,
+              "waiting": 6,
+              "status": "FINISHED",
+              "firstStart": 6,
+              "completion": 9
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 9,
+              "status": "RUNNING",
+              "firstStart": 9,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P3",
+            "reason": "选择最早入队的进程",
+            "calculations": [
+              {
+                "processId": "P3",
+                "name": "队列位置",
+                "value": 1,
+                "expression": "入队顺序 1"
+              }
+            ]
+          },
+          "transitions": [
+            {
+              "processId": "P2",
+              "from": "RUNNING",
+              "to": "FINISHED",
+              "reason": "执行完成"
+            },
+            {
+              "processId": "P3",
+              "from": "READY",
+              "to": "RUNNING",
+              "reason": "调度选中"
+            }
+          ],
+          "events": [
+            "P2: RUNNING → FINISHED (执行完成)",
+            "P3: READY → RUNNING (调度选中)"
+          ],
+          "sliceUsed": 0,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 10,
+          "running": null,
+          "readyQueue": [],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 0,
+              "executed": 6,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 6
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 0,
+              "executed": 3,
+              "waiting": 6,
+              "status": "FINISHED",
+              "firstStart": 6,
+              "completion": 9
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 0,
+              "executed": 1,
+              "waiting": 9,
+              "status": "FINISHED",
+              "firstStart": 9,
+              "completion": 10
+            }
+          ],
+          "decision": {
+            "selected": null,
+            "reason": "全部进程已完成",
+            "calculations": []
+          },
+          "transitions": [
+            {
+              "processId": "P3",
+              "from": "RUNNING",
+              "to": "FINISHED",
+              "reason": "执行完成"
+            }
+          ],
+          "events": [
+            "P3: RUNNING → FINISHED (执行完成)"
+          ],
+          "sliceUsed": 0,
+          "remainingQuantum": null,
+          "finished": true
+        }
+      ],
+      "trace": [
+        {
+          "start": 0,
+          "end": 1,
+          "processId": "P1"
+        },
+        {
+          "start": 1,
+          "end": 2,
+          "processId": "P1"
+        },
+        {
+          "start": 2,
+          "end": 3,
+          "processId": "P1"
+        },
+        {
+          "start": 3,
+          "end": 4,
+          "processId": "P1"
+        },
+        {
+          "start": 4,
+          "end": 5,
+          "processId": "P1"
+        },
+        {
+          "start": 5,
+          "end": 6,
+          "processId": "P1"
+        },
+        {
+          "start": 6,
+          "end": 7,
+          "processId": "P2"
+        },
+        {
+          "start": 7,
+          "end": 8,
+          "processId": "P2"
+        },
+        {
+          "start": 8,
+          "end": 9,
+          "processId": "P2"
+        },
+        {
+          "start": 9,
+          "end": 10,
+          "processId": "P3"
+        }
+      ],
+      "processMetrics": [
+        {
+          "id": "P1",
+          "firstStart": 0,
+          "completion": 6,
+          "response": 0,
+          "turnaround": 6,
+          "waiting": 0
+        },
+        {
+          "id": "P2",
+          "firstStart": 6,
+          "completion": 9,
+          "response": 6,
+          "turnaround": 9,
+          "waiting": 6
+        },
+        {
+          "id": "P3",
+          "firstStart": 9,
+          "completion": 10,
+          "response": 9,
+          "turnaround": 10,
+          "waiting": 9
+        }
+      ],
+      "summary": {
+        "avgResponse": 5,
+        "avgTurnaround": 8.333333333333334,
+        "avgWaiting": 5,
+        "maxWaiting": 9,
+        "totalTime": 10,
+        "busyTime": 10,
+        "cpuUtilization": 1
+      },
+      "segments": [
+        {
+          "processId": "P1",
+          "start": 0,
+          "end": 6,
+          "duration": 6
+        },
+        {
+          "processId": "P2",
+          "start": 6,
+          "end": 9,
+          "duration": 3
+        },
+        {
+          "processId": "P3",
+          "start": 9,
+          "end": 10,
+          "duration": 1
+        }
+      ]
+    },
+    "simultaneousSjf": {
+      "algorithm": "SJF",
+      "input": {
+        "quantum": 2,
+        "processes": [
+          {
+            "id": "P1",
+            "arrival": 0,
+            "burst": 6,
+            "priority": 2
+          },
+          {
+            "id": "P2",
+            "arrival": 0,
+            "burst": 3,
+            "priority": 1
+          },
+          {
+            "id": "P3",
+            "arrival": 0,
+            "burst": 1,
+            "priority": 0
+          }
+        ]
+      },
+      "snapshots": [
+        {
+          "time": 0,
+          "running": "P3",
+          "readyQueue": [
+            "P1",
+            "P2"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 6,
+              "executed": 0,
+              "waiting": 0,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 3,
+              "executed": 0,
+              "waiting": 0,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 1,
+              "executed": 0,
+              "waiting": 0,
+              "status": "RUNNING",
+              "firstStart": 0,
+              "completion": null
+            }
+          ],
+          "decision": {
+            "selected": "P3",
+            "reason": "选择 P3，就绪进程中的最短执行时长为 1",
+            "calculations": [
+              {
+                "processId": "P1",
+                "name": "执行时长",
+                "value": 6,
+                "expression": "P1 的原始执行时长 burst = 6"
+              },
+              {
+                "processId": "P2",
+                "name": "执行时长",
+                "value": 3,
+                "expression": "P2 的原始执行时长 burst = 3"
+              },
+              {
+                "processId": "P3",
+                "name": "执行时长",
+                "value": 1,
+                "expression": "P3 的原始执行时长 burst = 1"
+              }
+            ]
+          },
+          "transitions": [
+            {
+              "processId": "P1",
+              "from": "NEW",
+              "to": "READY",
+              "reason": "到达"
+            },
+            {
+              "processId": "P2",
+              "from": "NEW",
+              "to": "READY",
+              "reason": "到达"
+            },
+            {
+              "processId": "P3",
+              "from": "NEW",
+              "to": "READY",
+              "reason": "到达"
+            },
+            {
+              "processId": "P3",
+              "from": "READY",
+              "to": "RUNNING",
+              "reason": "调度选中"
+            }
+          ],
+          "events": [
+            "P1: NEW → READY (到达)",
+            "P2: NEW → READY (到达)",
+            "P3: NEW → READY (到达)",
+            "P3: READY → RUNNING (调度选中)"
+          ],
+          "sliceUsed": 0,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 1,
+          "running": "P2",
+          "readyQueue": [
+            "P1"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 6,
+              "executed": 0,
+              "waiting": 1,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 3,
+              "executed": 0,
+              "waiting": 1,
+              "status": "RUNNING",
+              "firstStart": 1,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 0,
+              "executed": 1,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 1
+            }
+          ],
+          "decision": {
+            "selected": "P2",
+            "reason": "选择 P2，就绪进程中的最短执行时长为 3",
+            "calculations": [
+              {
+                "processId": "P1",
+                "name": "执行时长",
+                "value": 6,
+                "expression": "P1 的原始执行时长 burst = 6"
+              },
+              {
+                "processId": "P2",
+                "name": "执行时长",
+                "value": 3,
+                "expression": "P2 的原始执行时长 burst = 3"
+              }
+            ]
+          },
+          "transitions": [
+            {
+              "processId": "P3",
+              "from": "RUNNING",
+              "to": "FINISHED",
+              "reason": "执行完成"
+            },
+            {
+              "processId": "P2",
+              "from": "READY",
+              "to": "RUNNING",
+              "reason": "调度选中"
+            }
+          ],
+          "events": [
+            "P3: RUNNING → FINISHED (执行完成)",
+            "P2: READY → RUNNING (调度选中)"
+          ],
+          "sliceUsed": 0,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 2,
+          "running": "P2",
+          "readyQueue": [
+            "P1"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 6,
+              "executed": 0,
+              "waiting": 2,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 2,
+              "executed": 1,
+              "waiting": 1,
+              "status": "RUNNING",
+              "firstStart": 1,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 0,
+              "executed": 1,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 1
+            }
+          ],
+          "decision": {
+            "selected": "P2",
+            "reason": "P2 尚未完成，SJF 采用非抢占调度，继续运行",
+            "calculations": [
+              {
+                "processId": "P1",
+                "name": "执行时长",
+                "value": 6,
+                "expression": "P1 的原始执行时长 burst = 6"
+              }
+            ]
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 1,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 3,
+          "running": "P2",
+          "readyQueue": [
+            "P1"
+          ],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 6,
+              "executed": 0,
+              "waiting": 3,
+              "status": "READY",
+              "firstStart": null,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 1,
+              "executed": 2,
+              "waiting": 1,
+              "status": "RUNNING",
+              "firstStart": 1,
+              "completion": null
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 0,
+              "executed": 1,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 1
+            }
+          ],
+          "decision": {
+            "selected": "P2",
+            "reason": "P2 尚未完成，SJF 采用非抢占调度，继续运行",
+            "calculations": [
+              {
+                "processId": "P1",
+                "name": "执行时长",
+                "value": 6,
+                "expression": "P1 的原始执行时长 burst = 6"
+              }
+            ]
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 2,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 4,
+          "running": "P1",
+          "readyQueue": [],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 6,
+              "executed": 0,
+              "waiting": 4,
+              "status": "RUNNING",
+              "firstStart": 4,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 0,
+              "executed": 3,
+              "waiting": 1,
+              "status": "FINISHED",
+              "firstStart": 1,
+              "completion": 4
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 0,
+              "executed": 1,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 1
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "选择 P1，就绪进程中的最短执行时长为 6",
+            "calculations": [
+              {
+                "processId": "P1",
+                "name": "执行时长",
+                "value": 6,
+                "expression": "P1 的原始执行时长 burst = 6"
+              }
+            ]
+          },
+          "transitions": [
+            {
+              "processId": "P2",
+              "from": "RUNNING",
+              "to": "FINISHED",
+              "reason": "执行完成"
+            },
+            {
+              "processId": "P1",
+              "from": "READY",
+              "to": "RUNNING",
+              "reason": "调度选中"
+            }
+          ],
+          "events": [
+            "P2: RUNNING → FINISHED (执行完成)",
+            "P1: READY → RUNNING (调度选中)"
+          ],
+          "sliceUsed": 0,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 5,
+          "running": "P1",
+          "readyQueue": [],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 5,
+              "executed": 1,
+              "waiting": 4,
+              "status": "RUNNING",
+              "firstStart": 4,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 0,
+              "executed": 3,
+              "waiting": 1,
+              "status": "FINISHED",
+              "firstStart": 1,
+              "completion": 4
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 0,
+              "executed": 1,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 1
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "P1 尚未完成，SJF 采用非抢占调度，继续运行",
+            "calculations": []
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 1,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 6,
+          "running": "P1",
+          "readyQueue": [],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 4,
+              "executed": 2,
+              "waiting": 4,
+              "status": "RUNNING",
+              "firstStart": 4,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 0,
+              "executed": 3,
+              "waiting": 1,
+              "status": "FINISHED",
+              "firstStart": 1,
+              "completion": 4
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 0,
+              "executed": 1,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 1
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "P1 尚未完成，SJF 采用非抢占调度，继续运行",
+            "calculations": []
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 2,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 7,
+          "running": "P1",
+          "readyQueue": [],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 3,
+              "executed": 3,
+              "waiting": 4,
+              "status": "RUNNING",
+              "firstStart": 4,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 0,
+              "executed": 3,
+              "waiting": 1,
+              "status": "FINISHED",
+              "firstStart": 1,
+              "completion": 4
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 0,
+              "executed": 1,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 1
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "P1 尚未完成，SJF 采用非抢占调度，继续运行",
+            "calculations": []
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 3,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 8,
+          "running": "P1",
+          "readyQueue": [],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 2,
+              "executed": 4,
+              "waiting": 4,
+              "status": "RUNNING",
+              "firstStart": 4,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 0,
+              "executed": 3,
+              "waiting": 1,
+              "status": "FINISHED",
+              "firstStart": 1,
+              "completion": 4
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 0,
+              "executed": 1,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 1
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "P1 尚未完成，SJF 采用非抢占调度，继续运行",
+            "calculations": []
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 4,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 9,
+          "running": "P1",
+          "readyQueue": [],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 1,
+              "executed": 5,
+              "waiting": 4,
+              "status": "RUNNING",
+              "firstStart": 4,
+              "completion": null
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 0,
+              "executed": 3,
+              "waiting": 1,
+              "status": "FINISHED",
+              "firstStart": 1,
+              "completion": 4
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 0,
+              "executed": 1,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 1
+            }
+          ],
+          "decision": {
+            "selected": "P1",
+            "reason": "P1 尚未完成，SJF 采用非抢占调度，继续运行",
+            "calculations": []
+          },
+          "transitions": [],
+          "events": [],
+          "sliceUsed": 5,
+          "remainingQuantum": null,
+          "finished": false
+        },
+        {
+          "time": 10,
+          "running": null,
+          "readyQueue": [],
+          "processes": [
+            {
+              "id": "P1",
+              "arrival": 0,
+              "burst": 6,
+              "priority": 2,
+              "remaining": 0,
+              "executed": 6,
+              "waiting": 4,
+              "status": "FINISHED",
+              "firstStart": 4,
+              "completion": 10
+            },
+            {
+              "id": "P2",
+              "arrival": 0,
+              "burst": 3,
+              "priority": 1,
+              "remaining": 0,
+              "executed": 3,
+              "waiting": 1,
+              "status": "FINISHED",
+              "firstStart": 1,
+              "completion": 4
+            },
+            {
+              "id": "P3",
+              "arrival": 0,
+              "burst": 1,
+              "priority": 0,
+              "remaining": 0,
+              "executed": 1,
+              "waiting": 0,
+              "status": "FINISHED",
+              "firstStart": 0,
+              "completion": 1
+            }
+          ],
+          "decision": {
+            "selected": null,
+            "reason": "全部进程已完成",
+            "calculations": []
+          },
+          "transitions": [
+            {
+              "processId": "P1",
+              "from": "RUNNING",
+              "to": "FINISHED",
+              "reason": "执行完成"
+            }
+          ],
+          "events": [
+            "P1: RUNNING → FINISHED (执行完成)"
+          ],
+          "sliceUsed": 0,
+          "remainingQuantum": null,
+          "finished": true
+        }
+      ],
+      "trace": [
+        {
+          "start": 0,
+          "end": 1,
+          "processId": "P3"
+        },
+        {
+          "start": 1,
+          "end": 2,
+          "processId": "P2"
+        },
+        {
+          "start": 2,
+          "end": 3,
+          "processId": "P2"
+        },
+        {
+          "start": 3,
+          "end": 4,
+          "processId": "P2"
+        },
+        {
+          "start": 4,
+          "end": 5,
+          "processId": "P1"
+        },
+        {
+          "start": 5,
+          "end": 6,
+          "processId": "P1"
+        },
+        {
+          "start": 6,
+          "end": 7,
+          "processId": "P1"
+        },
+        {
+          "start": 7,
+          "end": 8,
+          "processId": "P1"
+        },
+        {
+          "start": 8,
+          "end": 9,
+          "processId": "P1"
+        },
+        {
+          "start": 9,
+          "end": 10,
+          "processId": "P1"
+        }
+      ],
+      "processMetrics": [
+        {
+          "id": "P1",
+          "firstStart": 4,
+          "completion": 10,
+          "response": 4,
+          "turnaround": 10,
+          "waiting": 4
+        },
+        {
+          "id": "P2",
+          "firstStart": 1,
+          "completion": 4,
+          "response": 1,
+          "turnaround": 4,
+          "waiting": 1
+        },
+        {
+          "id": "P3",
+          "firstStart": 0,
+          "completion": 1,
+          "response": 0,
+          "turnaround": 1,
+          "waiting": 0
+        }
+      ],
+      "summary": {
+        "avgResponse": 1.6666666666666667,
+        "avgTurnaround": 5,
+        "avgWaiting": 1.6666666666666667,
+        "maxWaiting": 4,
+        "totalTime": 10,
+        "busyTime": 10,
+        "cpuUtilization": 1
+      },
+      "segments": [
+        {
+          "processId": "P3",
+          "start": 0,
+          "end": 1,
+          "duration": 1
+        },
+        {
+          "processId": "P2",
+          "start": 1,
+          "end": 4,
+          "duration": 3
+        },
+        {
+          "processId": "P1",
+          "start": 4,
+          "end": 10,
+          "duration": 6
+        }
+      ]
+    }
+  }
+}
