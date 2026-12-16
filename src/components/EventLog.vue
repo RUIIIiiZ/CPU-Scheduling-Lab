@@ -39,8 +39,11 @@ watch(
   currentTime,
   async () => {
     await nextTick()
-    const el = scroller.value?.querySelector('.current')
-    el?.scrollIntoView({ block: 'nearest' })
+
+    const container = scroller.value
+    if (!container) return
+
+    container.scrollTop = container.scrollHeight
   },
   { immediate: true },
 )
@@ -153,8 +156,11 @@ watch(
   background: #c2a35a;
 }
 .log-scroll {
-  max-height: 300px;
+  height: 300px;
   overflow-y: auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
   border: 1px solid #e6ecf4;
   border-radius: 6px;
   background: #fbfcfe;

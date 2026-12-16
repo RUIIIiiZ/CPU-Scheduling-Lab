@@ -98,6 +98,12 @@ function format(value: number): string {
 </template>
 
 <style scoped>
+.decision {
+  height: 480px;
+  overflow-y: auto;
+  overflow-anchor: none;
+  scrollbar-gutter: stable;
+}
 .panel-head {
   display: flex;
   align-items: center;

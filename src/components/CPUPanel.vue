@@ -12,8 +12,8 @@ const dispatched = computed(() => props.snapshot?.transitions.some(
 </script>
 
 <template>
-  <section>
-    <h2>CPU</h2>
+  <section class="cpu-panel">
+    <h2>CPU 当前运行进程</h2>
     <p v-if="!snapshot" class="hint">请先运行实验</p>
     <div v-else-if="running" class="cpu-slot" :class="{ dispatched }">
       <div class="cpu-heading">
@@ -22,6 +22,7 @@ const dispatched = computed(() => props.snapshot?.transitions.some(
       </div>
       <progress :value="running.executed" :max="running.burst" :aria-label="`${running.id} 执行进度`" />
       <p class="cpu-progress">已执行 {{ running.executed }} / {{ running.burst }} · 剩余 {{ running.remaining }}</p>
+      <p class="quantum-readout">{{ snapshot.remainingQuantum !== null ? `剩余时间片：${snapshot.remainingQuantum}` : '非时间片调度' }}</p>
     </div>
     <div v-else class="cpu-slot idle">
       <strong class="big">Idle</strong>
@@ -75,4 +76,6 @@ const dispatched = computed(() => props.snapshot?.transitions.some(
 progress {
   width: 100%;
 }
+.cpu-slot { min-height:134px; border-radius:10px; }
+.quantum-readout { color:#245eaa; font-size:12px; font-weight:600; margin:6px 0 0; }
 </style>
