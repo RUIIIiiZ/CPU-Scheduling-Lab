@@ -19,10 +19,11 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <section>
+  <section class="process-state-panel">
     <h2>进程状态</h2>
     <p v-if="!snapshot" class="hint">请先运行实验</p>
-    <table v-else>
+    <div v-else class="process-table-wrap">
+    <table>
       <caption>t = {{ snapshot.time }} · 调度后，当前时间单位执行前</caption>
       <thead>
         <tr>
@@ -56,6 +57,7 @@ const rows = computed(() => {
         </tr>
       </tbody>
     </table>
+    </div>
   </section>
 </template>
 
@@ -122,4 +124,11 @@ progress {
     animation: none;
   }
 }
+.process-table-wrap { max-height:265px; overflow:auto; scrollbar-gutter:stable; overscroll-behavior:contain; }
+.process-table-wrap table { min-width:460px; }
+.state { display:inline-block; padding:3px 7px; border-radius:999px; }
+.state.NEW { background:#edf1f5; }
+.state.READY { background:#fff1d6; }
+.state.RUNNING { background:#e5efff; }
+.state.FINISHED { background:#e2f3ea; }
 </style>

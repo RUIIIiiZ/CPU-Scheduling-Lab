@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed } from 'vue'
+import { buildProcessColorMap, processColor } from '../utils/processColors'
 import type { SimulationResult, Snapshot, Tick } from '../core/types'
 
 /**
@@ -9,7 +10,7 @@ import type { SimulationResult, Snapshot, Tick } from '../core/types'
  *   不重新推导调度决策，不修改 props / 快照 / 结果对象（一律 map / filter / slice 生成新数组）。
  * - 每个时间单位一个格子，格子索引 i 即快照索引 i、时间区间 [i, i+1)，终止快照没有对应格子。
  *   逐单位展示保留 RR 的时间片边界；下方另外合并连续同进程区间便于阅读。
- * - 与 usePlayback 的当前索引联动：过去 / 当前 / 未来三态着色，当前格自动定位；
+ * - 与 usePlayback 的当前索引联动：过去 / 当前 / 未来三态着色，不主动滚动页面；
  *   点击格子发出 seek 事件，由父组件的 usePlayback 统一改变索引。
  */
 const props = defineProps<{
@@ -99,11 +100,12 @@ const segments = computed<Segment[]>(() => {
   return list
 })
 
-const timelineEl = ref<HTMLElement | null>(null)
-/** 播放 / 跳转时把当前时间步滚动到可视区域，不改变任何数据。 */
-watch([index, () => cells.value.length], async () => {
-
-})
+const colors = computed(() => buildProcessColorMap(
+  snapshotList.value[0]?.processes.map(p => p.id) ??
+  [...new Set(ticks.value.flatMap(tick => tick.processId === null ? [] : [tick.processId]))],
+))
+const legendIds = computed(() => [...colors.value.keys()])
+function color(id: string | null): string { return processColor(colors.value, id) }
 </script>
 
 <template>
@@ -117,13 +119,18 @@ watch([index, () => cells.value.length], async () => {
 
     <template v-else>
       <!-- 合并区间视图：宽度按时间单位数占比，保留逐单位格子中的时间片边界 -->
+      <div class="gantt-legend" aria-label="进程颜色">
+        <span v-for="id in legendIds" :key="id"><i :style="{ background: color(id) }"></i>{{ id }}</span>
+        <span><i :style="{ background: color(null) }"></i>Idle</span>
+      </div>
+      <p class="gantt-label">完整预计算轨迹</p>
       <div class="segments" aria-label="连续执行区间">
         <div
           v-for="segment in segments"
           :key="segment.start"
           class="seg"
           :class="{ active: segment.active, idle: segment.processId === null }"
-          :style="{ flexGrow: segment.length }"
+          :style="{ flexGrow: segment.length, '--process-color': color(segment.processId) }"
           :title="`[${segment.start}, ${segment.end}) ${segment.processId ?? 'Idle'}`"
         >
           <span class="seg-label">{{ segment.processId ?? 'Idle' }}</span>
@@ -132,13 +139,15 @@ watch([index, () => cells.value.length], async () => {
       </div>
 
       <!-- 逐时间单位格子：索引 = 快照索引，点击发出 seek 交给 usePlayback -->
-      <div ref="timelineEl" class="timeline">
+      <p class="gantt-label">逐时间单位回放（未来格以 · 表示）</p>
+      <div class="timeline">
         <button
           v-for="cell in cells"
           :key="cell.start"
           type="button"
           class="tick"
           :class="[cell.state, { idle: cell.processId === null }]"
+          :style="{ '--process-color': color(cell.processId) }"
           :aria-label="`时间 ${cell.start}，${cell.processId ?? '空闲'}`"
           :aria-current="cell.state === 'current' ? 'step' : undefined"
           :title="`[${cell.start}, ${cell.end}) ${cell.processId ?? 'Idle'}`"
@@ -175,4 +184,22 @@ watch([index, () => cells.value.length], async () => {
 .timeline .tick.future { background: #eef1f5; color: #8b9aac; }
 .timeline .tick.done.idle { background: #e8ecf2; color: #6b7c90; }
 .snapshot-info { font-size: 12px; color: #42566e; margin: 10px 0 0; }
+.gantt-legend { display:flex; flex-wrap:wrap; gap:6px 12px; margin: 0 0 10px; font-size:12px; color:#526781; }
+.gantt-legend span { display:inline-flex; gap:5px; align-items:center; overflow-wrap:anywhere; }
+.gantt-legend i { width:9px; height:9px; border-radius:3px; flex:none; }
+.gantt-label { font-size:11px; color:#526781; margin:8px 0 5px; font-weight:600; }
+.segments { overflow-x:auto; overflow-y:hidden; height:56px; padding-bottom:4px; }
+.seg { flex-basis:0; min-width:42px; background:var(--process-color); color:white; border-color:transparent; border-radius:6px; }
+.seg.active { background:var(--process-color); border-color:#132a43; box-shadow:inset 0 0 0 2px white; }
+.seg.idle { background:#dce3ed; color:#526781; }
+.seg-label { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.timeline { overflow-x:auto; overflow-y:hidden; padding:3px; overscroll-behavior-x:contain; }
+.timeline .tick { flex:0 0 54px; min-width:54px; height:48px; overflow:hidden; }
+.timeline .tick.done, .timeline .tick.current { background:var(--process-color); color:white; }
+.timeline .tick.done small, .timeline .tick.current small { color:#fff; }
+.timeline .tick.current { border-color:#19334f; box-shadow:0 0 0 2px #a5c3e5; }
+.timeline .tick.future { background:#eef1f5; color:#8b9aac; }
+.timeline .tick.done.idle, .timeline .tick.current.idle { background:#dce3ed; color:#526781; }
+.timeline .tick.done.idle small, .timeline .tick.current.idle small { color:#526781; }
+.snapshot-info { min-height:36px; overflow-wrap:anywhere; }
 </style>

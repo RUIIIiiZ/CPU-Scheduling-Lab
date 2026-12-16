@@ -9,8 +9,8 @@ const processesById = computed(() => new Map(
 </script>
 
 <template>
-  <section>
-    <h2>就绪队列</h2>
+  <section class="queue-panel">
+    <h2>就绪队列 <small v-if="snapshot" class="queue-count">{{ snapshot.readyQueue.length }}</small></h2>
     <p v-if="!snapshot" class="hint">请先运行实验</p>
     <p v-else-if="snapshot.readyQueue.length === 0" class="queue-empty">队列为空</p>
     <ol v-else class="queue" role="list">
@@ -66,4 +66,6 @@ const processesById = computed(() => new Map(
   color: #526781;
   background: #f4f6f9;
 }
+.queue { max-height:180px; overflow-y:auto; scrollbar-gutter:stable; overscroll-behavior:contain; }
+.queue-count { font:600 12px/1.5 system-ui,sans-serif; color:#895b13; background:#fff1d6; padding:2px 8px; border-radius:999px; }
 </style>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { buildProcessColorMap, processColor } from '../utils/processColors'
 import type { SimulationInput } from '../core/types'
 import { cloneCaseInput, experimentCases, type ExperimentCase } from '../experiments/cases'
 import {
@@ -26,7 +27,6 @@ const metricMeta: Record<MetricKey, { label: string; unit: string }> = {
 }
 
 const metricKeys: MetricKey[] = ['avgWaiting', 'avgTurnaround', 'avgResponse', 'maxWaiting']
-const processPalette = ['#245eaa', '#13785b', '#b8621b', '#6d47b5', '#b8324f', '#2b7a8c']
 
 const selectedCaseId = ref<string>(experimentCases[1]?.id ?? experimentCases[0].id)
 const useExternalInput = ref<boolean>(false)
@@ -107,13 +107,7 @@ const maxTimelineSpan = computed<number>(() => {
   return Math.max(...spans, 1)
 })
 
-const processColorMap = computed<Map<string, string>>(() => {
-  const map = new Map<string, string>()
-  activeInput.value.processes.forEach((proc, idx) => {
-    map.set(proc.id, processPalette[idx % processPalette.length])
-  })
-  return map
-})
+const processColorMap = computed(() => buildProcessColorMap(activeInput.value.processes.map(p => p.id)))
 
 function isBest(summary: SummaryStats, key: MetricKey): boolean {
   const best = bestValues.value[key]
@@ -121,9 +115,9 @@ function isBest(summary: SummaryStats, key: MetricKey): boolean {
 }
 
 function barWidth(value: number): string {
-  if (value <= 0) return '2%'
+  if (value <= 0) return '0%'
   const pct = Math.min(100, (value / chartMax.value) * 100)
-  return `${Math.max(4, pct).toFixed(1)}%`
+  return `${pct.toFixed(1)}%`
 }
 
 function segmentWidth(duration: number): string {
@@ -131,8 +125,7 @@ function segmentWidth(duration: number): string {
 }
 
 function segmentBg(processId: string | null): string {
-  if (processId === null) return '#dce3ed'
-  return processColorMap.value.get(processId) ?? '#245eaa'
+  return processColor(processColorMap.value, processId)
 }
 
 function formatNum(value: number): string {
@@ -169,7 +162,7 @@ function handleExportJson() {
     <div class="compare-head">
       <div>
         <h2>六算法综合性能比较</h2>
-        <p class="subtitle">同输入公平调用公共 simulate() 引擎；未注册算法保留占位，不展示虚构数据。</p>
+        <p class="subtitle">在相同进程配置下比较六种算法，所有指标均由公共仿真引擎计算。</p>
       </div>
       <div class="head-right">
         <span v-if="report" class="status-pill">
@@ -532,7 +525,7 @@ function handleExportJson() {
 
 .visual-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 12px;
   margin-bottom: 12px;
 }
@@ -668,5 +661,15 @@ function handleExportJson() {
   border-left: 3px solid #245eaa;
   padding: 8px 10px;
   border-radius: 4px;
+}
+.sub-card { min-width:0; }
+.gantt-track, .bar-track { min-width:0; }
+.gantt-seg { flex-shrink:0; }
+.compare-panel .table-wrap table { min-width: 660px; }
+@media (max-width:520px) {
+  .bar-row { grid-template-columns:60px minmax(0,1fr) 42px; gap:5px; }
+  .gantt-row { grid-template-columns:60px minmax(0,1fr); gap:5px; }
+  .bar-label { font-size:11px; }
+  .case-bar, .sub-card { padding:10px; }
 }
 </style>
