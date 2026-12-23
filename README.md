@@ -6,6 +6,8 @@
 
 **项目状态：六种算法与核心功能均已实现并整合，进入最终验收阶段。** 采用纯前端架构，无需后端、数据库或 API 密钥；最新主分支的自动化测试与生产构建均通过。
 
+**线上演示：[立即体验 CPU Scheduling Lab](https://ruiiiiiz.github.io/CPU-Scheduling-Lab/)**
+
 ## 目录
 
 - [主要功能](#主要功能)
@@ -119,7 +121,7 @@ flowchart TD
 
 ```text
 CPU-Scheduling-Lab/
-├── .github/workflows/ci.yml   # 自动化测试与构建
+├── .github/workflows/       # CI 与 GitHub Pages 自动部署
 ├── src/
 │   ├── algorithms/          # 六种调度策略与统一注册表
 │   ├── core/                # 类型契约、引擎、输入校验、指标
@@ -215,18 +217,22 @@ stateDiagram-v2
 
 ## 部署
 
-构建产物为纯静态站点，可部署到 Cloudflare Pages 等静态托管服务。推荐配置如下：
+**线上演示：[CPU Scheduling Lab](https://ruiiiiiz.github.io/CPU-Scheduling-Lab/)**（GitHub Pages，支持 HTTPS）。
+
+仓库已启用 GitHub Actions 自动部署：[deploy.yml](.github/workflows/deploy.yml)。每次 `main` 更新时，工作流使用锁定依赖执行自动化测试、类型检查与生产构建，随后发布 `dist/`；也可在 Actions 中手动重新运行。部署仅包含静态构建产物，不需要后端、数据库或 API 密钥。
 
 | 配置项 | 值 |
 | --- | --- |
+| Hosting | GitHub Pages |
+| Source | GitHub Actions |
 | Production branch | main |
-| Framework preset | Vue / Vite |
-| Build command | npm run build |
-| Build output directory | dist |
-| Root directory | 仓库根目录 |
 | Node.js | 22 |
+| Install | `npm ci` |
+| Test | `npm test` |
+| Build | `npm run build -- --base=/CPU-Scheduling-Lab/` |
+| Build output directory | dist |
 
-无需数据库、后端服务或 API 密钥。正式演示地址在实际部署及访问验证后补充；目前 README 不声明已经上线。
+仓库子路径仅在部署构建时设置，不改变本地开发服务器配置。[查看部署记录](https://github.com/RUIIIiiZ/CPU-Scheduling-Lab/actions/workflows/deploy.yml)。
 
 ## 课程交付与已知限制
 
