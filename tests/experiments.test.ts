@@ -40,6 +40,50 @@ describe('预设实验案例库（cases.ts）', () => {
   })
 })
 
+describe('答辩 PPT 案例与预设库一致', () => {
+  it('RR 案例输入与 q=1、2、4 的 PPT 指标一致', () => {
+    const preset = getExperimentCase('e04-rr-quantum')!
+    expect(preset.input.processes.map(p => [p.id, p.arrival, p.burst])).toEqual([
+      ['P1', 0, 5], ['P2', 1, 3], ['P3', 2, 4], ['P4', 3, 2],
+    ])
+    const expected = [
+      { q: 1, response: 0.75, turnaround: 10, waiting: 6.5 },
+      { q: 2, response: 2, turnaround: 10.5, waiting: 7 },
+      { q: 4, response: 4, turnaround: 9.75, waiting: 6.25 },
+    ]
+    for (const { q, response, turnaround, waiting } of expected) {
+      const input = cloneCaseInput(preset)
+      input.quantum = q
+      const report = compareRegisteredAlgorithms(input)
+      expect(report.rows.find(r => r.algorithm === 'RR')!.summary).toMatchObject({
+        avgResponse: response, avgTurnaround: turnaround, avgWaiting: waiting,
+      })
+      expect(report.rows.find(r => r.algorithm === 'FCFS')!.summary).toMatchObject({
+        avgResponse: 4.75, avgTurnaround: 8.25, avgWaiting: 4.75,
+      })
+    }
+    expect(preset.input.quantum).toBe(2)
+  })
+
+  it('Priority 和 HRRN 案例输入及 PPT 中的等待、周转指标一致', () => {
+    const priorityCase = getExperimentCase('e05-priority-delay')!
+    expect(priorityCase.input.processes.map(p => [p.id, p.arrival, p.burst, p.priority])).toEqual([
+      ['P1', 0, 5, 3], ['P2', 1, 4, 1], ['P3', 3, 3, 0], ['P4', 6, 2, 1],
+    ])
+    const hrrnCase = getExperimentCase('e06-hrrn-aging')!
+    expect(hrrnCase.input.processes.map(p => [p.id, p.arrival, p.burst])).toEqual([
+      ['P1', 0, 10], ['P2', 2, 2], ['P3', 4, 1], ['P4', 6, 1],
+    ])
+    const report = compareRegisteredAlgorithms(cloneCaseInput(hrrnCase))
+    expect(report.rows.find(r => r.algorithm === 'FCFS')!.summary).toMatchObject({
+      avgWaiting: 5.75, avgTurnaround: 9.25, maxWaiting: 8,
+    })
+    expect(report.rows.find(r => r.algorithm === 'HRRN')!.summary).toMatchObject({
+      avgWaiting: 5.25, avgTurnaround: 8.75, maxWaiting: 10,
+    })
+  })
+})
+
 describe('多算法同输入综合比较与导出（export.ts）', () => {
   it('动态读取当前注册表，未注册算法标记待注册且不虚构数据', () => {
     const e05 = getExperimentCase('e05-priority-delay')!
