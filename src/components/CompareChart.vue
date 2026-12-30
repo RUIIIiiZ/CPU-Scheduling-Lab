@@ -17,6 +17,8 @@ type MetricKey = 'avgWaiting' | 'avgTurnaround' | 'avgResponse' | 'maxWaiting'
 const props = defineProps<{
   /** 可选外部输入：当 App.vue 传入当前实验输入时，可一键同步比较。 */
   input?: SimulationInput | null
+  /** 答辩案例加载后，由父组件请求同步工作台的输入。 */
+  syncRequest?: number
 }>()
 
 const metricMeta: Record<MetricKey, { label: string; unit: string }> = {
@@ -50,6 +52,13 @@ watch(
     }
   },
 )
+
+watch(() => props.syncRequest, () => {
+  if (props.input) {
+    useExternalInput.value = true
+    exportNotice.value = ''
+  }
+})
 
 const activeInput = computed<SimulationInput>(() => {
   if (useExternalInput.value && props.input) {
